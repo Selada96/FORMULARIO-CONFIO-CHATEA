@@ -9,11 +9,7 @@
      (Google Apps Script -ver apps-script/Code.gs-, Make, Zapier, CRM, etc.).
      Si está vacío, el formulario funciona en modo demostración
      (no envía nada, solo muestra la confirmación).                    */
-  const CONFIG = {
-    endpoint: 'https://script.google.com/macros/s/AKfycbzMX8FfxLlYeLxj_v59-Vl6ab9gaAYYV1mm0MTiWQbkc8G6NkpU0m0a9-wAHC2B9cmw/exec',
-    // text/plain evita el preflight CORS de Google Apps Script (el cuerpo sigue siendo JSON)
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-  };
+  const CONFIG = window.LANDING_CONFIG || { endpoint: '', headers: { 'Content-Type': 'text/plain;charset=utf-8' } };
 
   const $ = (sel) => document.querySelector(sel);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

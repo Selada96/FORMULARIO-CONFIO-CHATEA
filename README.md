@@ -10,7 +10,12 @@ Abre `index.html` en el navegador (o sube la carpeta completa a tu hosting).
 - `assets/img/` — logos y animación de "entrega exitosa" (WebP con transparencia)
 
 ## Conectar Google Sheets
-Mira `apps-script/Code.gs` y pega la URL de la implementación en `CONFIG.endpoint` (js/main.js).
+La URL de la implementación (termina en `/exec`) ya está en `js/config.js` (`endpoint`).
+1. Pega `apps-script/Code.gs` en tu proyecto de Apps Script.
+2. Ejecuta la función `probar` una vez y acepta los permisos.
+3. Implementar → Administrar implementaciones → lápiz → Versión: **Nueva versión** → Implementar
+   (necesario cada vez que cambies `Code.gs`; la URL no cambia).
+4. Abre `prueba.html` en el navegador: botón 1 revisa el puente, botón 2 envía una fila de prueba. Bórrala al terminar.
 
 ## Recibir los datos del formulario (otros destinos)
 En `js/main.js`, completa `CONFIG.endpoint` con la URL de tu webhook (Make, Zapier, Google Apps Script, CRM…).
