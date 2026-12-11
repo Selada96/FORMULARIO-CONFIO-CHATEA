@@ -42,7 +42,8 @@ document.getElementById('b1').onclick = async () => {
   try {
     const r = await fetch(URL_);
     const t = await r.text();
-    say(/^\s*OK\s*$/.test(t) ? 'El puente responde: OK ✔' : 'Respuesta inesperada:\n' + t.slice(0, 500), /^\s*OK\s*$/.test(t) ? 'ok' : 'mal');
+    const bien = /^\s*OK/.test(t);
+    say(bien ? 'El puente responde ✔\n' + t : 'Respuesta inesperada:\n' + t.slice(0, 500), bien ? 'ok' : 'mal');
   } catch (e) { say('No se pudo llegar al puente: ' + e + '\nRevisa que "Quién tiene acceso" sea "Cualquier persona".', 'mal'); }
 };
 
@@ -50,10 +51,10 @@ document.getElementById('b2').onclick = async () => {
   say('Enviando… (puede tardar unos segundos)');
   try {
     const r = await fetch(URL_, { method: 'POST', headers: (window.LANDING_CONFIG||{}).headers,
-      body: JSON.stringify({ nombre: 'Prueba web', telefono: '3009998888', intereses: ['Chatea PRO','Confío Pagos'], pagina: location.href }) });
+      body: JSON.stringify({ nombre: 'Prueba web', telefono: '3009998888', correo: 'prueba@correo.com', intereses: ['Chatea PRO','Confío Pagos'], pagina: location.href }) });
     const t = await r.text();
     let d = null; try { d = JSON.parse(t); } catch (_) {}
-    if (d && d.ok === true) say('Guardado ✔\nRevisa la primera pestaña de tu hoja: debe haber una fila "Prueba web".', 'ok');
+    if (d && d.ok === true) say('Guardado ✔\nHoja: ' + (d.hoja||'?') + '\nPestaña: ' + (d.pestana||'?') + '\nBusca la fila "Prueba web" ahí.', 'ok');
     else say('El script respondió con error:\n' + t.slice(0, 600) + '\n\n' + explicar(t), 'mal');
   } catch (e) { say('No se pudo enviar: ' + e, 'mal'); }
 };

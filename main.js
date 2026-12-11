@@ -23,6 +23,7 @@
   const form = $('#leadForm');
   const nombre = $('#nombre');
   const telefono = $('#telefono');
+  const correo = $('#correo');
   const submitBtn = $('#submitBtn');
   const formError = $('#formError');
   const thanksAnim = $('#thanksAnim');
@@ -85,7 +86,7 @@
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
   function clearErrors() {
-    [nombre, telefono].forEach((i) => setError(i, ''));
+    [nombre, telefono, correo].forEach((i) => setError(i, ''));
     formError.textContent = '';
   }
   function validate() {
@@ -103,9 +104,15 @@
       firstInvalid = firstInvalid || telefono;
     } else setError(telefono, '');
 
+    const c = correo.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) {
+      setError(correo, 'Ingresa un correo electrónico válido, por ejemplo nombre@correo.com.');
+      firstInvalid = firstInvalid || correo;
+    } else setError(correo, '');
+
     return firstInvalid;
   }
-  [nombre, telefono].forEach((i) => i.addEventListener('input', () => {
+  [nombre, telefono, correo].forEach((i) => i.addEventListener('input', () => {
     if (i.getAttribute('aria-invalid') === 'true') validate();
   }));
 
@@ -171,6 +178,7 @@
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
       nombre: nombre.value.trim().replace(/\s+/g, ' '),
       telefono: telefono.value.replace(/\D/g, ''),
+      correo: correo.value.trim().toLowerCase(),
       intereses,                         // [] | ["Chatea PRO"] | ["Confío Pagos"] | ambos
       fecha: new Date().toISOString(),
       pagina: location.href.split('?')[0],

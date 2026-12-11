@@ -19,5 +19,5 @@ La URL de la implementación (termina en `/exec`) ya está en `js/config.js` (`e
 
 ## Recibir los datos del formulario (otros destinos)
 En `js/main.js`, completa `CONFIG.endpoint` con la URL de tu webhook (Make, Zapier, Google Apps Script, CRM…).
-Se envía un JSON con: nombre, telefono, intereses (lista), fecha, pagina y utm_*.
+Se envía un JSON con: nombre, telefono, correo, intereses (lista), fecha, pagina y utm_*.
 Mientras esté vacío, el formulario funciona en modo demostración.
