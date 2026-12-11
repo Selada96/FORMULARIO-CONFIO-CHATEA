@@ -113,17 +113,66 @@
     if (i.getAttribute('aria-invalid') === 'true') validate();
   }));
 
-  /* ---------- Envío ---------- */
-  form.addEventListener('submit', async (e) => {
+  /* ---------- Envío ----------
+     La confirmación se muestra al instante y el envío a Google Sheets
+     ocurre en segundo plano (Apps Script puede tardar varios segundos).
+     Si el envío falla (sin internet, etc.), el registro queda guardado en
+     el navegador y se reintenta solo la próxima vez que se abra la página. */
+  const QUEUE_KEY = 'leads_pendientes';
+
+  const readQueue = () => {
+    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (_) { return []; }
+  };
+  const writeQueue = (q) => {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (_) { /* sin almacenamiento */ }
+  };
+
+  async function postLead(payload) {
+    const res = await fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: CONFIG.headers,
+      body: JSON.stringify(payload),
+      keepalive: true
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.ok !== true) {
+      throw new Error('Respuesta del script: ' + JSON.stringify(data) + ' (HTTP ' + res.status + ')');
+    }
+  }
+
+  let flushing = false;
+  async function flushQueue() {
+    if (!CONFIG.endpoint || flushing) return;
+    flushing = true;
+    try {
+      for (const item of readQueue()) {
+        try {
+          await postLead(item);
+          writeQueue(readQueue().filter((q) => q.id !== item.id));
+        } catch (err) {
+          console.error('[Leads] No se pudo enviar, se reintentará:', err);
+          break;
+        }
+      }
+    } finally { flushing = false; }
+  }
+
+  window.addEventListener('online', flushQueue);
+  window.addEventListener('load', flushQueue);
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     formError.textContent = '';
 
     const invalid = validate();
     if (invalid) { invalid.focus(); return; }
+    if (submitBtn.disabled) return;
+    submitBtn.disabled = true;
 
     const intereses = [...form.querySelectorAll('input[name="interes"]:checked')].map((c) => c.value);
     const params = new URLSearchParams(location.search);
     const payload = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
       nombre: nombre.value.trim().replace(/\s+/g, ' '),
       telefono: telefono.value.replace(/\D/g, ''),
       intereses,                         // [] | ["Chatea PRO"] | ["Confío Pagos"] | ambos
@@ -134,28 +183,14 @@
       utm_campaign: params.get('utm_campaign') || ''
     };
 
-    submitBtn.classList.add('is-loading');
-    submitBtn.setAttribute('aria-busy', 'true');
-
-    try {
-      if (CONFIG.endpoint) {
-        const res = await fetch(CONFIG.endpoint, {
-          method: 'POST',
-          headers: CONFIG.headers,
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      } else {
-        console.info('[Modo demostración] Datos del formulario:', payload);
-        await new Promise((r) => setTimeout(r, 700));
-      }
-      show('thanks');
-    } catch (err) {
-      console.error(err);
-      formError.textContent = 'No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.';
-    } finally {
-      submitBtn.classList.remove('is-loading');
-      submitBtn.removeAttribute('aria-busy');
+    if (CONFIG.endpoint) {
+      writeQueue([...readQueue(), payload]);   // respaldo hasta confirmar el guardado
+      flushQueue();                            // envío en segundo plano
+    } else {
+      console.info('[Modo demostración] Datos del formulario:', payload);
     }
+
+    show('thanks');
+    submitBtn.disabled = false;
   });
 })();
