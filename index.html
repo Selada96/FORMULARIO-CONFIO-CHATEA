@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#01020a">
+  <title>Chatea PRO + Confío Pagos · Cobra antes de despachar</title>
+  <meta name="description" content="Conoce cómo Chatea PRO y Confío Pagos pueden ayudarte a cobrar antes de despachar y reducir las devoluciones de tu negocio.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Logos animados -->
+    <header class="brand">
+      <img class="brand__logo brand__logo--chatea" src="assets/img/logo-chatea-pro.png" alt="Chatea PRO" width="700" height="174">
+      <span class="brand__sep" aria-hidden="true"></span>
+      <img class="brand__logo brand__logo--confio" src="assets/img/logo-confio-pagos.png" alt="Confío Pagos" width="700" height="261">
+    </header>
+
+    <main class="screens">
+
+      <!-- 1 · BIENVENIDA -->
+      <section class="screen screen--welcome is-active" id="screen-welcome" aria-labelledby="welcome-title">
+        <div class="stage">
+          <video class="stage__video" id="welcomeVideo"
+                 autoplay muted loop playsinline preload="auto"
+                 poster="assets/video/bienvenida-poster.jpg"
+                 aria-hidden="true" tabindex="-1">
+            <source src="assets/video/bienvenida.mp4" type="video/mp4">
+            <source src="assets/video/bienvenida.webm" type="video/webm">
+          </video>
+        </div>
+
+        <div class="sheet">
+          <svg class="sheet__wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="waveLine" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#2450ff" stop-opacity="0"/>
+                <stop offset=".3" stop-color="#2f8cff" stop-opacity=".7"/>
+                <stop offset=".5" stop-color="#9fd0ff"/>
+                <stop offset=".7" stop-color="#2f8cff" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#2450ff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="sheet__fill" d="M0 0H430C570 0 600 50 720 50C840 50 870 0 1010 0H1440V56H0Z"/>
+            <path d="M0 0H430C570 0 600 50 720 50C840 50 870 0 1010 0H1440" fill="none" stroke="url(#waveLine)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+
+          <div class="sheet__body">
+            <h1 class="title" id="welcome-title">
+              ¡Lleva tus ventas <span class="grad">al siguiente nivel!</span>
+            </h1>
+            <p class="lead">Conoce cómo Chatea PRO y Confío Pagos pueden ayudarte a cobrar antes de despachar y reducir las devoluciones de tu negocio.</p>
+
+            <div class="dots" aria-hidden="true"><i class="is-on"></i><i></i></div>
+
+            <button type="button" class="btn" id="goForm">
+              <span>Completa el formulario</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · FORMULARIO + 3 · INTERÉS + 4 · BOTÓN -->
+      <section class="screen screen--form" id="screen-form" aria-labelledby="form-title" hidden>
+        <form class="card" id="leadForm" novalidate>
+          <h2 class="card__title" id="form-title">¡Queremos conocerte!</h2>
+          <p class="card__text">Déjanos tus datos y nuestro equipo se pondrá en contacto contigo para conocer cómo podemos ayudarte.</p>
+
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre" aria-describedby="err-nombre" required>
+            <p class="field__error" id="err-nombre" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Número de teléfono</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" maxlength="15" placeholder="Ingresa tu número de contacto" aria-describedby="err-telefono" required>
+            <p class="field__error" id="err-telefono" role="alert"></p>
+          </div>
+
+          <fieldset class="interest">
+            <legend>¿Qué solución te interesa conocer?</legend>
+            <p class="card__text">Selecciona una o ambas opciones, según lo que quieras implementar en tu negocio.</p>
+
+            <label class="choice">
+              <input type="checkbox" name="interes" value="Chatea PRO">
+              <span class="choice__body">
+                <span class="choice__text">
+                  <strong>Chatea PRO</strong>
+                  <span>Automatiza tus conversaciones y gestiona tus pedidos desde WhatsApp.</span>
+                </span>
+                <span class="choice__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </label>
+
+            <label class="choice">
+              <input type="checkbox" name="interes" value="Confío Pagos">
+              <span class="choice__body">
+                <span class="choice__text">
+                  <strong>Confío Pagos</strong>
+                  <span>Facilita los pagos anticipados y cobra antes de despachar.</span>
+                </span>
+                <span class="choice__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </label>
+          </fieldset>
+
+          <p class="form__error" id="formError" role="alert"></p>
+
+          <button type="submit" class="btn btn--submit" id="submitBtn">
+            <span class="btn__label">QUIERO MÁS INFORMACIÓN</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 5 · CONFIRMACIÓN -->
+      <section class="screen screen--thanks" id="screen-thanks" aria-labelledby="thanks-title" hidden>
+        <div class="thanks">
+          <img class="thanks__anim" id="thanksAnim" alt="" width="560" height="563" data-src="assets/img/entrega-exitosa.webp" data-still="assets/img/entrega-exitosa-final.png">
+          <h2 class="thanks__title" id="thanks-title" tabindex="-1">¡Gracias por tu interés!</h2>
+          <p class="lead">Hemos recibido tus datos. Pronto nuestro equipo se pondrá en contacto contigo.</p>
+          <button type="button" class="link" id="backHome">Volver al inicio</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
