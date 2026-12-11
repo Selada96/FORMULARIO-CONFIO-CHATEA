@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba de conexión con Google Sheets</title>
+<style>
+  body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#04061a;color:#e8f0ff}
+  main{max-width:640px;margin:0 auto}
+  button{font:700 16px system-ui;padding:14px 22px;border:0;border-radius:999px;background:#fff;color:#050816;cursor:pointer;margin:6px 8px 6px 0}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b1240;border:1px solid #2a3b8f;border-radius:14px;padding:16px;min-height:60px}
+  .ok{color:#7dffb0}.mal{color:#ff8a9a}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prueba de conexión</h1>
+  <p>Esta página prueba el puente con tu hoja de Google y te dice en español qué falla. Bórrala cuando termines.</p>
+  <button id="b1">1. Revisar que el puente responde</button>
+  <button id="b2">2. Enviar una fila de prueba</button>
+  <pre id="out">Pulsa un botón.</pre>
+</main>
+<script src="js/config.js"></script>
+<script>
+const out = document.getElementById('out');
+const say = (t, cls) => { out.className = cls || ''; out.textContent = t; };
+const URL_ = (window.LANDING_CONFIG || {}).endpoint;
+
+function explicar(texto) {
+  if (/getSheetByName|getActiveSpreadsheet|reading 'get|null/i.test(texto))
+    return 'El puente sigue usando el código VIEJO.\nSolución: en Apps Script ve a Implementar → Administrar implementaciones → lápiz → Versión: "Nueva versión" → Implementar.';
+  if (/No tienes permiso|permission|authoriz|Authorization/i.test(texto))
+    return 'Falta dar permisos.\nSolución: en Apps Script elige la función "probar", pulsa Ejecutar y acepta los permisos (Configuración avanzada → Ir a proyecto → Permitir).';
+  if (/openById|Unexpected token|not found|No se encontr/i.test(texto))
+    return 'El script no encuentra la hoja o el ID es incorrecto. Revisa SPREADSHEET_ID en Code.gs.';
+  return '';
+}
+
+document.getElementById('b1').onclick = async () => {
+  say('Probando…');
+  try {
+    const r = await fetch(URL_);
+    const t = await r.text();
+    say(/^\s*OK\s*$/.test(t) ? 'El puente responde: OK ✔' : 'Respuesta inesperada:\n' + t.slice(0, 500), /^\s*OK\s*$/.test(t) ? 'ok' : 'mal');
+  } catch (e) { say('No se pudo llegar al puente: ' + e + '\nRevisa que "Quién tiene acceso" sea "Cualquier persona".', 'mal'); }
+};
+
+document.getElementById('b2').onclick = async () => {
+  say('Enviando… (puede tardar unos segundos)');
+  try {
+    const r = await fetch(URL_, { method: 'POST', headers: (window.LANDING_CONFIG||{}).headers,
+      body: JSON.stringify({ nombre: 'Prueba web', telefono: '3009998888', intereses: ['Chatea PRO','Confío Pagos'], pagina: location.href }) });
+    const t = await r.text();
+    let d = null; try { d = JSON.parse(t); } catch (_) {}
+    if (d && d.ok === true) say('Guardado ✔\nRevisa la primera pestaña de tu hoja: debe haber una fila "Prueba web".', 'ok');
+    else say('El script respondió con error:\n' + t.slice(0, 600) + '\n\n' + explicar(t), 'mal');
+  } catch (e) { say('No se pudo enviar: ' + e, 'mal'); }
+};
+</script>
+</body>
+</html>
